@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>GURU PLUS HST/UPSA Practice Test - Social Science</title>
+  <style>
+  /* Base Reset & Mobile-First Variables */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    /* Blue Theme Colors */
+    --primary-color: #1E40AF; /* Dark Blue */
+    --primary-light: #E0E7FF; /* Light Blue BG */
+    --primary-dark: #1E3A8A;  /* Extra Dark Blue */
+    --accent-color: #60A5FA;   /* Accent Blue */
+    --success-color: #1D9E75;
+    --success-bg: #EAF3DE;
+    --error-color: #E24B4A;
+    --error-bg: #FCEBEB;
+    --text-main: #2D3748;
+    --text-muted: #718096;
+    --border-color: #E2E8F0;
+  }
+
+  body {
+    background: linear-gradient(135deg, #0F172A 0%, #1E293B 40%, #334155 100%);
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #app {
+    padding: 10px;
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* Sticky Header/Top Bar Card */
+  .top-bar {
+    background: var(--primary-color);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    position: sticky;
+    top: 10px;
+    z-index: 100;
+  }
+
+  .top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+
+  .header-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .profile-pic {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    object-fit: cover;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+
+  .quiz-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #93C5FD;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 65%;
+  }
+
+  .q-badge {
+    background: #3B82F6;
+    color: #EFF6FF;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  .timer-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--primary-dark);
+    border-radius: 20px;
+    padding: 4px 12px;
+  }
+
+  .timer-label {
+    font-size: 10px;
+    color: #93C5FD;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .timer-txt {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .timer-txt.red {
+    color: #F87171;
+    animation: pulse 1s infinite alternate;
+  }
+
+  @keyframes pulse {
+    from { opacity: 1; }
+    to { opacity: 0.7; }
+  }
+
+  /* Question Card Wrapper */
+  .q-container {
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+  }
+
+  .q-num {
+    font-size: 11px;
+    color: var(--primary-color);
+    font-weight: 600;
+    background: var(--primary-light);
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .q-text {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-main);
+    line-height: 1.5;
+    margin-top: 8px;
+    margin-bottom: 14px;
+  }
+
+  /* Options Layout */
+  .opts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 2px solid var(--border-color);
+    background: #fff;
+    transition: all 0.15s ease;
+    min-height: 48px;
+  }
+
+  .opt-key {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .opt-key.A { background: #E6F1FB; color: #0C447C; }
+  .opt-key.B { background: #FAEEDA; color: #633806; }
+  .opt-key.C { background: #FBEAF0; color: #72243E; }
+  .opt-key.D { background: #EAF3DE; color: #27500A; }
+
+  .opt-txt {
+    font-size: 13.5px;
+    color: var(--text-main);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  /* Selection States */
+  .opt.unanswered:active {
+    background: var(--primary-light);
+    border-color: #60A5FA;
+  }
+
+  .opt.correct-ans {
+    border-color: var(--success-color);
+    background: var(--success-bg);
+    pointer-events: none;
+  }
+  .opt.correct-ans .opt-key {
+    background: var(--success-color);
+    color: #fff;
+  }
+  .opt.correct-ans .opt-txt {
+    color: #085041;
+    font-weight: 600;
+  }
+
+  .opt.wrong-ans {
+    border-color: var(--error-color);
+    background: var(--error-bg);
+    pointer-events: none;
+  }
+  .opt.wrong-ans .opt-key {
+    background: var(--error-color);
+    color: #fff;
+  }
+  .opt.wrong-ans .opt-txt {
+    color: #791F1F;
+  }
+
+  .opt.neutral-locked {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  /* Explanations block */
+  .exp-box {
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    box-shadow: inset 2px 0 0px rgba(0,0,0,0.1);
+  }
+
+  .exp-box.correct {
+    background: var(--success-bg);
+    border: 1px solid #5DCAA5;
+    color: #085041;
+  }
+
+  .exp-box.wrong {
+    background: var(--error-bg);
+    border: 1px solid #F09595;
+    color: #791F1F;
+  }
+
+  .exp-label {
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  /* Bottom Submit Button Container */
+  .action-container {
+    margin-top: 8px;
+    margin-bottom: 24px;
+  }
+
+  .btn-submit-all {
+    width: 100%;
+    padding: 16px;
+    border-radius: 12px;
+    border: none;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    background: #2563EB;
+    color: #fff;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: background 0.2s;
+  }
+
+  .btn-submit-all:active {
+    transform: scale(0.99);
+  }
+
+  /* Result Dashboards */
+  .result-top {
+    background: var(--primary-color);
+    border-radius: 12px;
+    padding: 24px 14px;
+    text-align: center;
+    margin-bottom: 12px;
+    color: #fff;
+  }
+
+  .score-ring {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 4px solid var(--accent-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+  }
+
+  .score-big {
+    font-size: 30px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .score-sub {
+    font-size: 12px;
+    color: #93C5FD;
+    margin-top: 2px;
+  }
+
+  .result-label {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .result-sub {
+    font-size: 13px;
+    color: #93C5FD;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .stat-c {
+    border-radius: 10px;
+    padding: 10px 6px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+  }
+
+  .stat-c.green { background: var(--success-bg); }
+  .stat-c.red { background: var(--error-bg); }
+  .stat-c.gray { background: #EDF2F7; }
+
+  .stat-n {
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .stat-c.green .stat-n { color: var(--success-color); }
+  .stat-c.red .stat-n { color: var(--error-color); }
+  .stat-c.gray .stat-n { color: var(--text-main); }
+
+  .stat-l {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  /* Review Cards Section */
+  .review-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-main);
+    margin: 16px 0 8px;
+    padding-left: 2px;
+  }
+
+  .r-card {
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    padding: 14px;
+    margin-bottom: 10px;
+    background: #fff;
+  }
+
+  .r-card.rc { border-left: 4px solid var(--success-color); }
+  .r-card.rw { border-left: 4px solid var(--error-color); }
+  .r-card.rs { border-left: 4px solid var(--text-muted); }
+
+  .r-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .r-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+    text-transform: uppercase;
+  }
+
+  .r-badge.rc { background: var(--success-bg); color: #27500A; }
+  .r-badge.rw { background: var(--error-bg); color: #791F1F; }
+  .r-badge.rs { background: #EDF2F7; color: var(--text-muted); }
+
+  .r-qnum {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .r-qtxt {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-main);
+    line-height: 1.45;
+    margin-bottom: 8px;
+  }
+
+  .r-ans {
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+
+  .r-ans.correct { background: var(--success-bg); color: #085041; }
+  .r-ans.wrong { background: var(--error-bg); color: #791F1F; }
+
+  .r-exp {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    border-top: 1px solid var(--border-color);
+    padding-top: 8px;
+    margin-top: 8px;
+  }
+
+  .restart-btn {
+    width: 100%;
+    padding: 14px;
+    background: var(--primary-color);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+
+  @media(max-width: 350px) {
+    .quiz-title { font-size: 11px; }
+    .timer-txt { font-size: 14px; }
+    .opt-txt { font-size: 12.5px; }
+  }
+  </style>
+</head>
+<body>
+
+<div id="app">
+  <div id="view"></div>
+</div>
+
+<script>
+// Clapping sound asset used for correct answers
+const sndCorrect = new Audio("https://assets.mixkit.co/active_storage/sfx/2018/2018-84.wav");
+
+const Q=[
+  {q:"Which among the following is NOT a play written by Harshavardhana?",o:["Ratnavali","Nagananda","Priyadarshika","Harshacharita"],a:3,e:"Harshacharita was written by Banabhatta, the court poet of Harshavardhana. Ratnavali, Nagananda, and Priyadarshika are famous plays composed by King Harshavardhana himself."},
+  {q:"Older alluvium in the Northern Plains is known as:",o:["Bhangar","Khadar","Tarai","Bhabar"],a:0,e:"Bhangar represents the older alluvium of the plains which forms terraces above the floodplains. Khadar refers to the newer, younger alluvium deposited by floods."},
+  {q:"Which of the following is a function of a commercial bank?",o:["Accepting deposits","Issuing currency","Acting as government’s bank","Lender of last resort"],a:0,e:"Accepting deposits from the public is a primary function of commercial banks. Issuing currency, acting as the government's bank, and being the lender of last resort are functions of the Central Bank (RBI)."},
+  {q:"Which institution is popularly known as the World Bank?",o:["IMF","WTO","IBRD","ADB"],a:2,e:"The International Bank for Reconstruction and Development (IBRD), along with the International Development Association (IDA), is collectively known as the World Bank."},
+  {q:"Which organization was founded by Vaikunda Swamikal?",o:["Advaitha Sangham","Yogakshema Sabha","Sahodara Prasthanam","Samathwa Samajam"],a:3,e:"Samathwa Samajam was founded by Vaikunda Swamikal in 1836 in Kerala to fight against caste discrimination and social inequalities."},
+  {q:"Who wrote Rajatarangini?",o:["Kalhana","Jayadeva","Bilhana","Ibn Khaldun"],a:0,e:"Rajatarangini, a historical chronicle of the kings of Kashmir, was written in Sanskrit by the historian Kalhana in the 12th century."},
+  {q:"Which country is a permanent member of the UN Security Council?",o:["India","Russia","Brazil","Japan"],a:1,e:"The five permanent members (P5) of the UN Security Council are China, France, Russia, the United Kingdom, and the United States."},
+  {q:"Neap tides occur on:",o:["Full moon days","New moon days","Seven days after full moon or new moon","Fourteen days after spring tide"],a:2,e:"Neap tides occur during the first and third quarters of the moon (seven days after full or new moon), when the sun and moon are at right angles to each other, resulting in lower high tides."},
+  {q:"Barchans are formed by:",o:["Running water","Wind","Glacier","Underground water"],a:1,e:"Barchans are crescent-shaped sand dunes formed predominantly by wind action (aeolian processes) in arid and desert regions."},
+  {q:"Who introduced the Jagirdari system?",o:["Cholas","Khaljis","Mughals","Guptas"],a:2,e:"The Jagirdari system was an integral part of the land revenue and administrative structure developed primarily during the Mughal Empire."},
+  {q:"Human Development Report is released by:",o:["World Bank","WEF","UNDP","WTO"],a:2,e:"The Human Development Report (HDR) is published annually by the United Nations Development Programme (UNDP)."},
+  {q:"'Palai' in Sangam literature refers to:",o:["Dry land","Coastal area","Forest","Wet land"],a:0,e:"In ancient Sangam Tamil literature, the concept of Thinai represents different landscapes. 'Palai' denotes parched, dry, or desert-like land."},
+  {q:"In a representative democracy, who makes laws?",o:["President","Prime Minister","People directly","Elected representatives"],a:3,e:"In a representative democracy, citizens exercise their power by voting for elected representatives who make laws on their behalf."},
+  {q:"Radius of the Earth is approximately:",o:["6371 km","2900 km","3400 km","12742 km"],a:0,e:"The mean radius of the Earth is approximately 6,371 km, whereas 12,742 km is roughly its equatorial diameter."},
+  {q:"India's financial year is:",o:["Jan–Dec","Mar–Feb","Apr–Mar","Jun–May"],a:2,e:"In India, the financial year runs from April 1st of the current year to March 31st of the following calendar year."},
+  {q:"Kerala occupies what percentage of India’s land area?",o:["1.18%","3.43%","4.2%","6.5%"],a:0,e:"Kerala accounts for approximately 1.18% of India's total geographical land area, spanning around 38,863 square kilometers."},
+  {q:"The deepest trench in the Indian Ocean is:",o:["Mariana Trench","Tonga Trench","Wharton Trench","Java Trench"],a:3,e:"The Java Trench (also known as the Sunda Trench) is the deepest point in the Indian Ocean. Mariana Trench is the deepest in the Pacific and globally."},
+  {q:"Basic Structure Doctrine was established in:",o:["Kesavananda Bharati Case","Shankari Prasad Case","Golaknath Case","S.R. Bommai Case"],a:0,e:"The landmark Basic Structure Doctrine was formulated by the Supreme Court of India in the historic Kesavananda Bharati v. State of Kerala case in 1973."},
+  {q:"Rift Valley is located in:",o:["Indus Valley","Brahmaputra Valley","Kashmir Valley","Narmada Valley"],a:3,e:"The Narmada River flows through a well-defined rift valley formed by faulting between the Satpura and Vindhya mountain ranges."},
+  {q:"A map scale of 1:50000 means:",o:["1 cm = 500 m","1 cm = 5 km","1 cm = 0.5 km","1 cm = 50 km"],a:2,e:"1:50,000 means 1 cm on the map equals 50,000 cm on the ground. Converting 50,000 cm to meters gives 500 meters, which is equal to 0.5 km."},
+  {q:"Which is a non-renewable resource?",o:["Solar energy","Wind energy","Coal","Tidal energy"],a:2,e:"Coal is a fossil fuel and a non-renewable resource because it takes millions of years to form and cannot be replenished at the rate of consumption."},
+  {q:"Himalayan Mountains were formed by:",o:["Continental convergence","Divergent movement","Shearing","Faulting"],a:0,e:"The Himalayas are fold mountains formed by the continental convergence and collision of the Indian Plate with the Eurasian Plate."},
+  {q:"Architect of India's foreign policy:",o:["Rajendra Prasad","Vallabhbhai Patel","Jawaharlal Nehru","V.K. Krishna Menon"],a:2,e:"Jawaharlal Nehru, India's first Prime Minister, designed the foundational tenets of India's foreign policy, introducing Panchsheel and Non-Alignment."},
+  {q:"The Tennis Court Oath is associated with:",o:["Russian Revolution","Chinese Revolution","French Revolution","Latin American Revolution"],a:2,e:"The Tennis Court Oath was a pivotal event during the early stages of the French Revolution (1789), sworn by members of the Third Estate."},
+  {q:"Kheda Satyagraha took place in:",o:["1916","1917","1918","1915"],a:2,e:"The Kheda Satyagraha of 1918 was organized by Mahatma Gandhi in the Kheda district of Gujarat to support peasants unable to pay high land tax due to crop failure."},
+  {q:"'Jail Cost of Living' is associated with:",o:["Inflation","Education","Poverty","Health"],a:2,e:"Dadabhai Naoroji used the concept of 'Jail Cost of Living' to estimate the baseline consumption levels for a healthy adult to formulate the early poverty line in India."},
+  {q:"Seasonal reversal of winds is called:",o:["El Nino","Cyclone","Monsoon","ENSO"],a:2,e:"The term 'Monsoon' refers to the seasonal reversal in the direction of winds over a region, typically accompanied by corresponding changes in precipitation."},
+  {q:"Bimbisara belonged to:",o:["Maurya Dynasty","Nanda Dynasty","Haryanka Dynasty","Gupta Dynasty"],a:2,e:"King Bimbisara was the ruler of Magadha and belonged to the Haryanka Dynasty. He was a contemporary of Gautama Buddha."},
+  {q:"Right to Freedom of Religion is guaranteed under:",o:["Article 14","Article 25","Article 21","Article 19"],a:1,e:"Article 25 of the Indian Constitution guarantees freedom of conscience and the right to freely profess, practice, and propagate religion."},
+  {q:"Who founded the Ghadar Party?",o:["Surya Sen","Bhagat Singh","Lala Hardayal","Pulin Behari Das"],a:2,e:"The Ghadar Party was an international political movement founded by expatriate Indians, notably Lala Hardayal and Sohan Singh Bhakna, in 1913 in San Francisco."},
+  {q:"Capital of the Perumals:",o:["Kollam","Mahodayapuram","Kannur","Mahabalipuram"],a:1,e:"Mahodayapuram (modern-day Kodungallur) served as the capital of the Second Chera Kingdom, ruled by the Perumals of Kerala."},
+  {q:"Who can become Speaker of the Lok Sabha?",o:["Non-member of Parliament","Rajya Sabha member","MLA","Lok Sabha member"],a:3,e:"The Speaker of the Lok Sabha is chosen and elected from amongst its sitting Lok Sabha members."},
+  {q:"Chairman of the Drafting Committee:",o:["Rajendra Prasad","Nehru","Alladi Krishnaswamy Iyer","B.R. Ambedkar"],a:3,e:"Dr. B.R. Ambedkar served as the Chairman of the Drafting Committee, responsible for scrutinizing and detailing the Constitution of India."},
+  {q:"Identify the cold current in the Southern Hemisphere:",o:["Labrador","Oyashio","California","Humboldt"],a:3,e:"The Humboldt Current (also called Peru Current) is a cold ocean current flowing northwards along the western coast of South America in the Southern Hemisphere."},
+  {q:"Chairman of NITI Aayog:",o:["President","Prime Minister","Finance Minister","Finance Secretary"],a:1,e:"The Prime Minister of India serves as the ex-officio Chairman of NITI Aayog (National Institution for Transforming India)."},
+  {q:"Shabad songs are associated with:",o:["Kabir","Mirabai","Basavanna","Guru Nanak"],a:3,e:"Shabad refers to the sacred songs and hymns of Sikhism, deeply tied to the teachings and compositions of Guru Nanak and subsequent Sikh Gurus."},
+  {q:"Perihelion occurs on:",o:["4 July","21 March","3 January","23 September"],a:2,e:"Perihelion is the position where the Earth is closest to the Sun in its elliptical orbit, occurring annually around January 3rd."},
+  {q:"Which is included in the State List?",o:["Foreign Affairs","Education","Jail","Cyber Law"],a:2,e:"Prisons and Jails fall exclusively under the state's legislative jurisdiction as per the Seventh Schedule of the Constitution. Education is under the Concurrent list."},
+  {q:"Troposphere is characterized by:",o:["Ozone layer","Ionosphere","Normal lapse rate","Coldest layer"],a:2,e:"The Troposphere exhibits the Normal Lapse Rate, where the temperature drops at a rate of approximately 6.5°C for every 1 km increase in altitude."},
+  {q:"Ozone layer is found in:",o:["Troposphere","Stratosphere","Mesosphere","Thermosphere"],a:1,e:"The ozone layer absorbs harmful ultraviolet rays from the sun and is found predominantly within the Stratosphere."},
+  {q:"Panchayati Raj Institutions were given constitutional status by:",o:["73rd Amendment","42nd Amendment","74th Amendment","44th Amendment"],a:0,e:"The 73rd Constitutional Amendment Act of 1992 institutionalized the Panchayati Raj framework across rural India by inserting Part IX."},
+  {q:"Chief Election Commissioner is appointed by:",o:["Prime Minister","President","Chief Justice of India","Speaker"],a:1,e:"The President of India appoints the Chief Election Commissioner and other Election Commissioners based on legislative protocols."},
+  {q:"An example of a direct tax is:",o:["Income Tax","GST","Excise Duty","Customs Duty"],a:0,e:"Income Tax is a direct tax levied directly on an individual's earnings. GST, Excise, and Customs are examples of indirect taxes."},
+  {q:"Green Revolution mainly focused on:",o:["HYV Seeds","Pepper production","Bio-composting","Organic farming"],a:0,e:"The Green Revolution prioritized the introduction of High-Yielding Variety (HYV) seeds, expansion of irrigation facilities, and chemical fertilizers to increase crop yields."},
+  {q:"Government policy on revenue and expenditure is called:",o:["Monetary Policy","Industrial Policy","Foreign Trade Policy","Fiscal Policy"],a:3,e:"Fiscal Policy deals with the government's taxing, budgeting, and spending strategies, whereas Monetary Policy is managed by the central bank."},
+  {q:"Shoguns were feudal lords of:",o:["China","Japan","Turkey","Mongolia"],a:1,e:"Shoguns were military commanders and de facto feudal rulers of historic Japan who held paramount authority over the land and samurai classes."},
+  {q:"Black Shirts were associated with:",o:["Mussolini","Hitler","Stalin","Franco"],a:0,e:"The Blackshirts (Milizia Volontaria per la Sicurezza Nazionale) were the paramilitary wing of Benito Mussolini's National Fascist Party in Italy."},
+  {q:"Anticyclones in the Northern Hemisphere rotate:",o:["Clockwise","Anticlockwise","Eastward","Westward"],a:0,e:"An anticyclone features a high-pressure system where winds circulate in a clockwise direction in the Northern Hemisphere and counter-clockwise in the Southern Hemisphere."},
+  {q:"Which is an attribute data in GIS?",o:["Hill","Water quality","Road","River"],a:1,e:"In Geographic Information Systems (GIS), attribute data describes characteristics or qualitative features of a location, such as water quality metrics."},
+  {q:"The Great Bath was discovered at:",o:["Harappa","Mohenjodaro","Kalibangan","Lothal"],a:1,e:"The famous structure of the Great Bath, one of the most remarkable civic public works of the Indus Valley Civilization, was excavated at Mohenjodaro."}
+];
+
+const KEYS=['A','B','C','D'];
+let ans=new Array(Q.length).fill(-1);
+let done=new Array(Q.length).fill(false);
+
+let globalTimeLeft = 1800; 
+let globalTmr = null;
+
+function startGlobalTimer(){
+  if(globalTmr) return; 
+  updTimerDisplay();
+  globalTmr = setInterval(()=>{
+    globalTimeLeft--;
+    updTimerDisplay();
+    if(globalTimeLeft <= 0){
+      clearInterval(globalTmr);
+      globalTmr = null;
+      showResults();
+    }
+  }, 1000);
+}
+
+function updTimerDisplay(){
+  const el = document.getElementById('tmr');
+  if(!el) return;
+  const mins = Math.floor(globalTimeLeft / 60);
+  const secs = globalTimeLeft % 60;
+  el.textContent = (mins < 10 ? '0' : '') + mins + ':' + (secs < 10 ? '0' : '') + secs;
+  if(globalTimeLeft <= 120){
+    el.className = 'timer-txt red';
+  } else {
+    el.className = 'timer-txt';
+  }
+}
+
+function renderAllQuestions(){
+  let html = `
+  <div class="top-bar">
+    <div class="header-profile">
+      <img src="myphoto.jpeg" alt="Profile" class="profile-pic" onerror="this.style.display='none'">
+      <span class="quiz-title" style="font-size: 14px; white-space: normal; max-width: 100%; line-height: 1.3; font-weight: 700; color: #fff;">GURU PLUS SOCIAL SCIENCE PRACTICE SERIES</span>
+    </div>
+    <div class="top-row">
+      <div class="timer-pill">
+        <span class="timer-label" style="margin-right:4px;">Time Left:</span>
+        <span class="timer-txt" id="tmr">30:00</span>
+      </div>
+      <span class="q-badge">Total Questions: ${Q.length}</span>
+    </div>
+  </div>`;
+
+  Q.forEach((q, qIdx) => {
+    const isD = done[qIdx];
+    const ua = ans[qIdx];
+    
+    let optsHtml = q.o.map((o, oIdx) => {
+      let cls = 'opt';
+      if (isD) {
+        if (oIdx === q.a) cls += ' correct-ans';
+        else if (oIdx === ua) cls += ' wrong-ans';
+        else cls += ' neutral-locked';
+      } else {
+        cls += ' unanswered';
+      }
+      return `<div class="${cls}" onclick="pick(${qIdx}, ${oIdx})"><span class="opt-key ${KEYS[oIdx]}">${KEYS[oIdx]}</span><span class="opt-txt">${o}</span></div>`;
+    }).join('');
+
+    let expHtml = '';
+    if (isD) {
+      const ok = ua === q.a;
+      expHtml = `<div class="exp-box ${ok?'correct':'wrong'}"><div class="exp-label">${ok?'✓ Correct!':'✗ Incorrect'}</div>${q.e}</div>`;
+    }
+
+    html += `
+    <div class="q-container" id="q-box-${qIdx}">
+      <div class="q-num">Question ${qIdx + 1}</div>
+      <div class="q-text">${q.q.replace(/\n/g, '<br>')}</div>
+      <div class="opts">${optsHtml}</div>
+      ${expHtml}
+    </div>`;
+  });
+
+  html += `
+  <div class="action-container">
+    <button class="btn-submit-all" onclick="showResults()">Submit Test</button>
+  </div>`;
+
+  document.getElementById('app').innerHTML = html;
+  updTimerDisplay();
+}
+
+function pick(qIdx, oIdx){
+  if(done[qIdx]) return;
+  ans[qIdx] = oIdx;
+  done[qIdx] = true;
+  
+  const q = Q[qIdx];
+  const ua = ans[qIdx];
+  const ok = ua === q.a;
+
+  if (ok) {
+    sndCorrect.currentTime = 0;
+    sndCorrect.play().catch(e => console.log("Audio play blocked until user interaction"));
+  }
+  
+  const qBox = document.getElementById(`q-box-${qIdx}`);
+  if(qBox) {
+    let optsHtml = q.o.map((o, idx) => {
+      let cls = 'opt';
+      if (idx === q.a) cls += ' correct-ans';
+      else if (idx === ua) cls += ' wrong-ans';
+      else cls += ' neutral-locked';
+      return `<div class="${cls}" onclick="pick(${qIdx}, ${idx})"><span class="opt-key ${KEYS[idx]}">${KEYS[idx]}</span><span class="opt-txt">${o}</span></div>`;
+    }).join('');
+
+    let expHtml = `<div class="exp-box ${ok?'correct':'wrong'}"><div class="exp-label">${ok?'✓ Correct!':'✗ Incorrect'}</div>${q.e}</div>`;
+
+    qBox.innerHTML = `
+      <div class="q-num">Question ${qIdx + 1}</div>
+      <div class="q-text">${q.q.replace(/\n/g, '<br>')}</div>
+      <div class="opts">${optsHtml}</div>
+      ${expHtml}
+    `;
+  }
+}
+
+function showResults(){
+  if(globalTmr) {
+    clearInterval(globalTmr);
+    globalTmr = null;
+  }
+  let c=0,w=0,s=0;
+  ans.forEach((a,i)=>{if(a===-1)s++;else if(a===Q[i].a)c++;else w++;});
+  const pct=Math.round((c/Q.length)*100);
+  const grade=pct>=80?'Excellent!':pct>=60?'Good effort!':pct>=40?'Keep practising':'Keep going!';
+  
+  let rev=Q.map((q,i)=>{
+    const ua=ans[i], isC=ua===q.a, isS=ua===-1;
+    const rc=isS?'rs':isC?'rc':'rw';
+    const bl=isS?'Skipped':isC?'Correct':'Wrong';
+    return `<div class="r-card ${rc}">
+      <div class="r-head"><span class="r-badge ${rc}">${bl}</span><span class="r-qnum">Q${i+1}</span></div>
+      <div class="r-qtxt">${q.q.replace(/\n/g, '<br>')}</div>
+      ${!isS&&!isC?`<div class="r-ans wrong">Your answer: ${KEYS[ua]}. ${q.o[ua]}</div>`:''}
+      <div class="r-ans correct">Correct: ${KEYS[q.a]}. ${q.o[q.a]}</div>
+      <div class="r-exp">${q.e}</div>
+    </div>`;
+  }).join('');
+  
+  document.getElementById('app').innerHTML=`
+  <div class="result-top">
+    <div class="score-ring"><span class="score-big">${c}</span><span class="score-sub">/ ${Q.length}</span></div>
+    <div class="result-label">${grade}</div>
+    <div class="result-sub">${pct}% · ${c} correct out of ${Q.length}</div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-c green"><div class="stat-n">${c}</div><div class="stat-l">Correct</div></div>
+    <div class="stat-c red"><div class="stat-n">${w}</div><div class="stat-l">Wrong</div></div>
+    <div class="stat-c gray"><div class="stat-n">${s}</div><div class="stat-l">Skipped</div></div>
+  </div>
+  <div class="review-title">Full review</div>
+  ${rev}
+  <button class="restart-btn" onclick="restartQuiz()">Restart quiz</button>`;
+  window.scrollTo(0,0);
+}
+
+function restartQuiz(){
+  ans=new Array(Q.length).fill(-1);
+  done=new Array(Q.length).fill(false);
+  globalTimeLeft = 1800;
+  startGlobalTimer();
+  renderAllQuestions();
+  window.scrollTo(0,0);
+}
+
+startGlobalTimer();
+renderAllQuestions();
+</script>
+
+</body>
+</html>
